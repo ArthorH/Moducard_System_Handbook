@@ -1611,8 +1611,20 @@ Wszystkie pola little endian, czyli domyślnie jak dla proców
 \textbf{Reserved}                         & 64     & N/A              & Zarezerwowane miejsce na zmiany, 32 byteów                         & N/A              \\ \hline
 \textbf{Początek wolnego miejsca}                 & 96     & N/A              & Taki sam jak offset wolnego miejsca                                & N/A    \\ \hline
 \end{tabularx}
-\caption{EEPROM Memory Map V1}
+\caption{EEPROM Memory Map V1h}
 \end{table}
+
+Co znaczą dane rzeczy
+
+\begin{itemize}
+  \item Magic number, zob notes
+  \item Numer rewizji, gdybyśmy zrobili poprawki to żeby wiedzieć jak czytać mape
+  \item Offset wolnego miejsca, W którym miejscu zaczyna się miejsce dostępne dla danych hat'a. Czasem jest tak że hat ma swoje dane konfiguracyjne np. poprawki dla ADC i trzeba je gdzieś zapisać. Można to zrobić na eepromie. Offset wolnego miejsca oznacza od którego momentu kończy się miejce zarezerwoane dla mapy eeproma, a gdzie zaczyna się wolne miejsce dla aplikacji. Nie zmieniaj jego wartości jak coś dodasz, ma wskazywać na miejce za mapą, nie za twoją aplikacją
+  \item UUID - unikalny numer identyfikacyjny tej płytki żeby wiedzieć która płytka jest wpięta i sprawdzać np. czy miała w przeszłości jakieś awarie albocoś
+  \item Nazwa hat'a - Jakaś metoda na dynamiczną identyfikacje hat'a. Mozę to być string, może ID. Chodzi o to że wszystkie np. hat'y relay mają swoją nazwe więc można rozpoznać że dobry hat jest wpięcy
+  \item reserved - miejsce zarezerwoane na coś do dodania w przyszłości. nie ruszać
+\end{itemize}
+
 
 \section{Duży ModuCard}
 \subsection{Wstęp i linki}
