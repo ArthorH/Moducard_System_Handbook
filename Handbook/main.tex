@@ -716,17 +716,13 @@ Jest 1 linia USB. Można się nią podłączyć do MMS3 i go programować po nie
 
 \subsection{Programowanie i debugowanie}
 Więc hata da się debugować po USB-C.
-\subsubsection{USB hub}
-MMS3 ma wbudowanego huba USB i programator. Więc każdego MMS3 możesz debugować jednym kablem, bo masz USB hub -> Mikrokontroler (więc możesz użyć np. USB serial) i masz USB hub -> programator -> mikrokontroler (więc możesz wgrywać program przez to USB).
+\subsubsection{USB z ChainLink}
+MMS3 ma wbudowanego USB i programator. Więc każdego MMS3 możesz debugować jednym kablem. Na każdym MMS3 masz USB hub i do niego podłączony programator + mikrokontroler (więc możesz wgrywać program przez to USB i komunikować się po serial port'ie). Jedyny mankament to że MMS domyślnie jest odłączony od USB z ChainLink, więc musisz taki przełącznik przesunąć żeby dioda się świeciła. Po prawej stronie, taki przesuwny. Dasz sobie rade (:
 \subsubsection{USB-C a ChainLink}
 Więc to jest opcja debugowania i flashowania lokalnego. Możesz też robić to samo z poziomu głównego komputera ModuCard przez ChainLink, bo do niego idzie USB przez ChainLink. MMS3 ma przełączniki USB, które automatycznie przełączają się między USB-C a ChainLinkiem. Normalnie jest do ChainLinka, ale jak się podłączysz kablem, to priorytet ma kabel.
 
 \subsubsection{Sznurek/gałąź MMS3}
-Każdy MMS3 ma 2 złącza ChainLink, więc możesz je daisy-chainować (łączyć pierwszy z kolejnym i tak dalej). Dzięki temu musisz wyprowadzić tylko jedno złącze ChainLink z ModuCarda i do tego możesz podłączyć ile chcesz MMS3.
-
-% /#\#/\/#\ Ile konkretnie
-Adnotacja: Huby USB mają limit, ile ich można dać za sobą, albo signal integrity USB się spierdzieli. Czyli jest jakiś limit, jak będę wiedział jaki, to napiszę.
-Odpowiedź: Jak masz kilka MMS3 podlączonych przez ChainLink'a to domyślnie nie są podłączone do USB ChainLink'a. Musisz przełączyć przełązcnik na MMS3 i wtedy podłączasz go do USB, i on zajmuje ten port. Czyli na raz możesz debugować tylko jednego MMS3, ale możesz na jednym ChainLink'u mieć podłączone ile chcesz (zakładając że nie chcesz więcej niż ci signal integrity pozwala). Can'a to nie obchodzi, on jest zawsze podłączony 
+Każdy MMS3 ma 2 złącza ChainLink, więc możesz je daisy-chainować (łączyć pierwszy z kolejnym i tak dalej). Dzięki temu musisz wyprowadzić tylko jedno złącze ChainLink z ModuCarda i do tego możesz podłączyć ile chcesz MMS3. Wszystkie są podłaczone do CAN'a, ale tylko jeden na raz do USB
 
 \section{MiniModuCard - AltMode i stopnie integracji} \label{AltMode}
 
@@ -744,7 +740,7 @@ Już raczej jej nie będziesz przenosił między projektami, ale to jest tylko d
 
 Zaleta od zaczęcia tak zaraz zamiast skipnięcia od razu do 1 PCB jest taka, że możesz wszystko stopniowo testować, łatwo modyfikować i tanio prototypować.
 
-W kole nie używamy ani AltMode, ani stopniów integracji projektu 2 i 3. (At least for now)
+Większość rozwiązań będzie robione na Chainbus'ie, czyli 1 stopniu integracji
 
 \subsubsection{Stopnie integracji}
 \begin{itemize}
@@ -766,6 +762,8 @@ Oto kolejność postępowania
 4. Możesz zrobić hat'a altmode. Czyli nie używasz chainbus'a i wykorzystujesz piny MMS3 jako GPIO. Robisz jedną płytke która wpina się do wszystkich trzech rzędów MMS'a. Wtedy masz jedną płytke na jednego MMS3, bez chainbus'a ale masz interrupty and all that jazz. 
 
 Spoko w czwartej opcji jest że możesz podłączyć kilka MMS3 ze sobą i na jednym mieć altmode'a bo go bardzo potrzebujesz a na reszcie chainbus. One gadają po CAN więc jest git.
+
+UPDATE: Artem zrobił MMS3 z Interruptami. Drugi wątek jest nieważny. W kolejnej rewizji go usune z handbook'a
 
 \section{MiniModuCard - Przykładowe MMS-y i haty}
 \subsection{MMS3}
@@ -1024,6 +1022,7 @@ Wcześniej była inna procedura, ale ta jest lepsza i szybsza. whatever
 
 Oh, i nawet jak nie kupujesz komponentów od JLC/LCSC to I tak pobierz od nich symbol i footprint. Tak jest szybciej i lepiej bo nie pomylisz się przy robieniu/wybieraniu footprint'a.
 
+UPDATE: Ogólnie politechnika nie może zamawiać z Chin, więc może być fun z tym. Nadal polecam pobierać footprinty z JLC bo mają dobre
 
 
 \subsection{Parę moich komentarzy}
@@ -1035,8 +1034,7 @@ Oh, i nawet jak nie kupujesz komponentów od JLC/LCSC to I tak pobierz od nich s
   \item 1 / 1.5mm wielkości tekstu silkscreen to minimum, żeby było fajnie widać
   \item (ale mniej też widać, tylko że nie fajnie)
   \item Używaj pasywek wielkości 0603
-  \item Jeśli układ, który wybrałeś, ma jakieś piny interrupt, to je ignorujesz,
-        zostaw je floating (do niczego niepodpięte). Jeśli ma jakieś piny konfiguracyjne, to daj je na zworki goldpin na boku płytki (jeśli trzeba je często przełączać - goldpin kątowy jest spoko) albo przez zworkę lutowalną/rezystor na samej płytce (jeśli mniej często trzeba je przełączać). Tutaj musisz trochę pomyśleć, jak to musisz zrobić, żeby było dobrze. Zapytaj się kogoś, jak nie wiesz
+  \item Jeśli układ, który wybrałeś, ma jakieś piny interrupt, to je ignorujesz zwykle, zostaw je floating (do niczego niepodpięte). Jeśli ma jakieś piny konfiguracyjne, to daj je na zworki goldpin na boku płytki (jeśli trzeba je często przełączać - goldpin kątowy jest spoko) albo przez zworkę lutowalną/rezystor na samej płytce (jeśli mniej często trzeba je przełączać). Tutaj musisz trochę pomyśleć, jak to musisz zrobić, żeby było dobrze. Zapytaj się kogoś, jak nie wiesz
   \item Jako że nie ma wyprowadzonych zwykłych pinów GPIO do hat'a, tylko same protokoły komunikacyjne, to może ci ich brakować. Jeśli będziesz ich potrzebował, to daj expander GPIO po I2C
   \item Robienie schematic'a (co do czego jest podłączone) nie jest trudne. Basically musisz wziąć jakiś "Typical design" z noty katalogowej układu (ang. datasheet) albo płytkę, którą już ktoś zrobił
   \item Jak robisz fork'a, to chcesz, żeby właścicielem repo była organizacja Konar'u (np. Hefajstos), a nie ty, bo jak jest na ciebie, to nie mam dostępu, żeby poprawić płytkę, jak ją sprawdzam
@@ -1343,6 +1341,8 @@ Backplane przekazuje między kartami
 
 \subsection{CAN}
 To nim idą wszystkie dane. Główny protokół komunikacyjny
+
+UPDATE: W sumie CAN jest całkiem wolny, możliwe że USB jest preferowany
 
 \subsection{USB}
 Każda karta jest podłączona przez USB do komputera pokładowego przez hub'a USB zintegrowanego w backplane'ie. Głównie zaplanowany do debuggowania.
