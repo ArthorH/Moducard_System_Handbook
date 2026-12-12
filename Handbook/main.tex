@@ -95,7 +95,13 @@
 \usepackage{siunitx}
 \usepackage{listings}
 \usepackage{hyperref}
-\hypersetup{hidelinks}
+\hypersetup{
+  colorlinks=true,
+  urlcolor=blue,    % \url and \href links to websites (most of yours)
+  linkcolor=blue,   % internal links: table of contents, \ref
+  citecolor=blue,   % \cite
+  filecolor=blue    % links to local files
+}
 
 \lstset{
   basicstyle=\footnotesize\ttfamily,
@@ -402,6 +408,42 @@ Masz dużą szafę sterowniczą (Backplane), do której montujesz duże mózgi i
 
 Trzymam kciuki, że chociaż ogólnie łapiesz, z czym to się je. Powodzenia z resztą dokumentacji (;
 
+\chapter{Jak szukać płytek}
+\section{Github Topics}
+Sporo się tych płytek zrobiło, więc fajnie było by móc je jakoś sensownie znajdywać. Aktualnie wszystko jest na githubie, i każda płytka powinna mieć ustawiony "topic", bo to najlepsza opcja do wyszukiwania potem.
+
+Jeśli szukasz jakiejś płytki, to wystarczy kliknąć na odpowiedni topic i ci wyszuka reszte. I na tym pdf'ie też są klikalne (:
+
+\section{Mały ModuCard}
+Z małym moducardem jest łatwo, masz
+\begin{itemize}
+  \item \href{https://github.com/topics/minimoducard3-mcu}{minimoducard3-mcu} na MMS3 czyli na główną płytke z mikrokontrolerem
+  \item \href{https://github.com/topics/minimoducard3-hat}{minimoducard3-hat} na hat'y
+  \item \href{https://github.com/topics/minimoducard3-system}{minimoducard3-system} wspólny na oba
+\end{itemize}
+
+minimoducard jeden i dwa nie zrobiłem tagów na githubie, bo było za mało płytek po to i ogólnie były słabe.
+
+\section{Duży ModuCard}
+Tu jest troche zabawniej, masz tagi
+
+\begin{itemize}
+  \item moducardX-card
+  \item moducardX-backplane
+  \item moducardX-system
+\end{itemize}
+
+I mamy 3 wersje moducarda, więc wybierz którą chcesz
+\begin{itemize}
+  \item \href{https://github.com/topics/moducard2-system}{moducard2}  -> o tego moducarda ci chodzi. Jest w nomadzie, hefie, cerberze itd
+  \item \href{https://github.com/topics/moducard1-system}{moducard1} -> nazywany też Arianna Modular System. No, nazywanie go ModuCard'em to naciąganie. Najstarszy i mega prototypowy
+  \item \href{https://github.com/topics/moducard3-system}{moducard3} -> aktualnie w trakcie RND, ale będziemy się na niego przerzucać  
+\end{itemize}
+
+Moducard dwa jest kompatybiny z jeden. Trzy nie jest kompatybilne ze starymi ale jak podebniesz je kartami adapter to CAN będzie działał.
+
+\section{Dokumentacja}
+Jest jeszcze topic na dokumentacje - \href{https://github.com/topics/moducard3-docs}{moducard3-docs}
 
 
 \chapter{Skróty i nazwy własne}
@@ -414,10 +456,9 @@ Jest dużo różnych protokołów, płytek i wgl. Tu jest lista:
           \item Albo o płytkę z mikrokontrolerem sterującą całą wieżą hatów. Ta, która po CAN-ie rozmawia.
           \item Raczej jak chodzi o płytkę z MCU to jest MMS3, a jak system to MMS.
           \item Często też pisze Kontroler MiniModuCard jako MMS3.
-          \item Ogólnie nazwy są jeszcze płynne.
         \end{itemize}
   \item Backplane -> płytka w dużym ModuCardzie, do której wpina się karty. Ma w sobie 2x CAN, 4x GPIO, 1x USB i zasilanie.
-  \item ChainLink -> połączenie między MMS3 a backplanem dużego ModuCarda. Ma 2x CAN, 1x USB, 12V stby.
+  \item ChainLink, MMSLink -> połączenie między MMS3 a backplanem dużego ModuCarda. Ma 2x CAN, 1x USB, 12V stby.
   \item ChainBus -> magistrala komunikacyjna między kontrolerem a hatami.
   \item Karta ModuCard:
         \begin{itemize}
