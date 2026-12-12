@@ -1584,30 +1584,35 @@ Większość tego zrobił Max Książka, i do niego możecie pisać o pomoc/wdro
 \subsection{Hat ID EEPROM}
 Każdy hat ma na sobie programowalną pamięć EEPROM. Idea z nią jest taka, że można wgrać na nią dane identyfikacjyne (np. do trackowania która płytka gdzie jest, kto ją zlutował etc i do dynamicznego rozpoznawania hat'ów czyli nie zależne w jakiej kolejności je wepniesz to i tak wiadomo który jest gdzie) albo konfiguracyjne (np. współczynniki kalibracyjne)
 
-Teraz, trzeba zrobić standard do mapy pamięci EEPROM'a, żeby każdy hat miał taką samą. Moja propozycja to
-
-\begin{itemize}
-  \item Rewizja mapy - Żeby było wiedzieć jak odczytać dane jeśli byśmy zrobiili rewizje danych
-  \item UUID hat'a - 128 bitów żeby było zgodne z generatorami uuid
-  \item Nazwa hata - 128 bitów i też generujesz losowo tylko masz w bazie danych jaki hat ma jakie bity
-  \item wersja software'u - jeśli hat ma na sobie jakiegoś proca z wgrywalnym kodem to jaka to jest wersja kodu
-  \item rewizja hardwareu - to samo, albo można ją wbić połączyć z nazwą hat'a
-  \item pointer do początku wolnych danych w eepromie - żeby nie trzeba było liczyć
-\end{itemize}
-
-UUID - unikalny numer tej konkretnej plytki
-nazwa hat'a - np. hat GPIO, hat protocol
-
-Poza tymi danymi na EEPROM'ie można trzymać cokolwiek. Miejsce na to jest za pointerm do początku wolnych danych
-
 Żeby to się łatwo programowało, na start można
 \begin{enumerate}
-  \item Nie używać tego, lol
+  \item Nie używać tego, lol. Zadziała bez
   \item Sprawdzać, a jak zły hat jest wpięty albo ma starą rewizje mapy to wywalić errora "user attention needed"
-  \item ALbo to porządnie zaimplementować
 \end{enumerate}
-Na razie to nie jest wazne, tylko fajnie było by mape ustalić
 
+
+\subsubsection{Memory Map V1}
+
+Wszystkie pola little endian, czyli domyślnie jak dla proców
+
+\begin{table}[!h]
+\centering
+\small
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{2.8cm}|c|>{\centering\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{2.1cm}|}
+\hline
+\textbf{Co to} & \textbf{Offset} & \textbf{Typ} & \textbf{Note} & \textbf{Domyślna wartość} \\ \hline
+\textbf{Magic Number}                     & 0      & uint8{[}4{]}     & Zawsze takie same, do sprawdzenia czy komunikacja działa           & BADDBEEF       \\ \hline
+\textbf{Numer rewizji mapy}               & 4      & uint8{[}4{]}     & Która rewizja mapy EEPROM'a jest używana                           & 0x0001           \\ \hline
+\textbf{Offset absolutny wolnego miejsca} & 8      & pointer, 2 bytes & Gdzie się zaczyna wolne miejsce na EEPROM'ie                       & 96               \\ \hline
+\textbf{Wersja Software'u}                & 10     & uint8{[}4{]}     & Jaka wersja softu jest wgrana na koprocesor na hat'ie, if relevent & 0xFFFFFFFF       \\ \hline
+\textbf{Reserved}                         & 14     & N/A              & Zarezerwowane miejsce na zmiany, 18 byteów                         & N/A              \\ \hline
+\textbf{UUID Hat'a}                       & 32     & uint8{[}16{]}     & UUID V7 albo inne do unikalnej identyfikacji tej konkretnej płytki & N/A              \\ \hline
+\textbf{Nazwa hat'a}                      & 48     & uint8{[}16{]}     & ID hat'a, np że to jest hat termopara albo relay                   & N/A              \\ \hline
+\textbf{Reserved}                         & 64     & N/A              & Zarezerwowane miejsce na zmiany, 32 byteów                         & N/A              \\ \hline
+\textbf{Początek wolnego miejsca}                 & 96     & N/A              & Taki sam jak offset wolnego miejsca                                & N/A    \\ \hline
+\end{tabularx}
+\caption{EEPROM Memory Map V1}
+\end{table}
 
 \section{Duży ModuCard}
 \subsection{Wstęp i linki}
