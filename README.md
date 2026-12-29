@@ -1,4 +1,7 @@
 # Moducard_System_Handbook
+
+**Documentation and blog: [moducard.org](https://moducard.org)**
+
 Repo with source files for Moducard System Handbook
 
 # How to modify and generate PDF
